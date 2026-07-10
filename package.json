@@ -1,0 +1,19 @@
+{
+  "name": "cosmic-brew",
+  "version": "2.0.0",
+  "description": "Cosmic Brew — O Ritual das Essências. Um puzzle de alquimia cósmica.",
+  "main": "game.js",
+  "scripts": {
+    "start": "npx serve .",
+    "build": "echo 'No build required for pure static frontend application.'"
+  },
+  "keywords": [
+    "liquid",
+    "sort",
+    "puzzle",
+    "canvas",
+    "game"
+  ],
+  "author": "pedroborba",
+  "license": "MIT"
+}

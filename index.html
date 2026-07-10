@@ -1,0 +1,149 @@
+<!-- @sos-edit: false -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Brew — O Ritual das Essências</title>
+    <meta name="description" content="Um jogo de puzzle mágico onde você ordena essências elementais em cálices ancestrais para despertar os Guardiões do Cosmos.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fundo Cósmico Animado -->
+    <div class="cosmic-background">
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="nebula nebula-3"></div>
+        <div class="star-layer star-sm"></div>
+        <div class="star-layer star-md"></div>
+    </div>
+
+    <!-- Tela Inicial -->
+    <div id="start-screen" class="screen active">
+        <div class="glass-panel main-menu">
+            <div class="logo-container">
+                <div class="logo-rune">⚗</div>
+                <div class="logo-text">
+                    <h1 class="game-title">COSMIC <span class="gradient-text">BREW</span></h1>
+                    <p class="game-tagline">O Ritual das Essências</p>
+                </div>
+            </div>
+
+            <p class="game-subtitle">O caos elemental se instaurou nos cosmos. Ordene as Essências nos Cálices Ancestrais e desperte os Guardiões do Universo!</p>
+
+            <div class="difficulty-selection">
+                <h3>Escolha sua Jornada:</h3>
+                <div class="button-group">
+                    <button class="btn btn-difficulty active" data-difficulty="easy">
+                        <span class="diff-icon">🌿</span>
+                        <span>Floresta</span>
+                    </button>
+                    <button class="btn btn-difficulty" data-difficulty="medium">
+                        <span class="diff-icon">💎</span>
+                        <span>Cavernas</span>
+                    </button>
+                    <button class="btn btn-difficulty" data-difficulty="hard">
+                        <span class="diff-icon">🌌</span>
+                        <span>Cosmos</span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="btn-play" class="btn btn-primary btn-lg">✨ INICIAR RITUAL</button>
+        </div>
+    </div>
+
+    <!-- Tela do Jogo -->
+    <div id="game-screen" class="screen">
+        <header class="game-header">
+            <button id="btn-home" class="btn btn-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            </button>
+            <div class="hud-item level-display">
+                <span class="hud-label">RITUAL</span>
+                <span id="current-level" class="hud-value">I</span>
+            </div>
+            <div class="hud-item stats-display">
+                <div>
+                    <span class="hud-label">FEITIÇOS</span>
+                    <span id="moves-count" class="hud-value">0</span>
+                </div>
+                <div class="divider"></div>
+                <div>
+                    <span class="hud-label">TEMPO</span>
+                    <span id="game-timer" class="hud-value">00:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Narrativa do Nível -->
+        <div class="level-narrative" id="level-narrative">
+            <span class="narrative-icon">🌌</span>
+            <span id="narrative-text">Desperte o Guardião das Chamas...</span>
+        </div>
+
+        <!-- Container do Jogo -->
+        <main class="game-container">
+            <div class="canvas-wrapper">
+                <canvas id="game-canvas"></canvas>
+            </div>
+        </main>
+
+        <!-- Rodapé de Ações -->
+        <footer class="game-actions">
+            <button id="btn-undo" class="btn btn-action" disabled title="Desfazer Feitiço">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
+                <span>Desfazer</span>
+            </button>
+
+            <button id="btn-restart" class="btn btn-action" title="Reiniciar Ritual">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                <span>Reiniciar</span>
+            </button>
+
+            <button id="btn-shuffle" class="btn btn-action" title="Redistribuir Essências">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.45 20 9.5V4h-5.5zm.38 9.42l-1.42 1.42 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.08-3.08z"/></svg>
+                <span>Redistribuir</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Modal de Vitória / Guardião Despertado -->
+    <div id="victory-modal" class="modal-overlay">
+        <div class="glass-panel modal-content">
+            <div class="guardian-seal" id="guardian-seal">⚔️</div>
+            <h2 class="victory-title">Guardião Despertado!</h2>
+            <p class="guardian-name" id="guardian-name">Guardião das Chamas</p>
+            <p class="victory-subtitle">As essências foram ordenadas e o selo cósmico foi quebrado.</p>
+
+            <div class="victory-stats">
+                <div class="stat-card">
+                    <span class="stat-label">Feitiços</span>
+                    <span id="final-moves" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Tempo</span>
+                    <span id="final-time" class="stat-value">00:00</span>
+                </div>
+            </div>
+
+            <button id="btn-next-level" class="btn btn-primary btn-lg">⚡ PRÓXIMO RITUAL</button>
+        </div>
+    </div>
+
+    <!-- Banner de Anúncio Fixo na Base -->
+    <div class="ad-banner-container">
+        <div class="ad-label">PROPAGANDA</div>
+        <div class="ad-slot" id="ad-slot-banner">
+            <div class="ad-mockup">
+                <span class="ad-title">Carregando anúncio patrocinado...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

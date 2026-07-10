@@ -1,0 +1,6 @@
+# @sos-edit: false
+node_modules/
+.DS_Store
+.vscode/
+.idea/
+*.log
